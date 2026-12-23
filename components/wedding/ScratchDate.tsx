@@ -11,6 +11,7 @@ export function ScratchDate({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scratching = useRef(false);
+  const completionReported = useRef(false);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -62,7 +63,8 @@ export function ScratchDate({
       sampled += 1;
       if (pixels[index] < 80) transparent += 1;
     }
-    if (sampled > 0 && transparent / sampled > 0.38) {
+    if (!completionReported.current && sampled > 0 && transparent / sampled > 0.38) {
+      completionReported.current = true;
       setRevealed(true);
       onRevealed?.();
     }

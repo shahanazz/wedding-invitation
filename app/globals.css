@@ -67,3 +67,23 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+.celebration-confetti {
+  animation-name: celebration-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+@keyframes celebration-fall {
+  0% {
+    transform: translate3d(0, -4vh, 0) rotate(0deg);
+  }
+  55% {
+    transform: translate3d(var(--confetti-drift), 58vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(var(--confetti-drift), 108vh, 0)
+      rotate(var(--confetti-rotate));
+  }
+}
